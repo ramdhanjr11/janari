@@ -1,0 +1,39 @@
+name: Bug
+description: Something does not work. / Ada yang tidak berfungsi.
+labels: [bug]
+body:
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened / Apa yang terjadi
+      description: Remove personal data from text and images. / Hapus data pribadi dari teks dan gambar.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen / Yang seharusnya terjadi
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Langkah mengulangi
+      value: |
+        1.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version and environment / Versi aplikasi dan environment
+      placeholder: 0.1.0, SIT
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and OS / Perangkat dan OS
+      placeholder: Android 16, Pixel 9
+    validations:
+      required: true

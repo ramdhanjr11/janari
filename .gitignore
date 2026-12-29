@@ -1,0 +1,35 @@
+# Dart and Flutter
+.dart_tool/
+.flutter-plugins-dependencies
+build/
+coverage/
+*.log
+
+# Environment values: only the *.example.json files are committed
+config/*.json
+!config/*.example.json
+
+# Signing keys and service files
+*.jks
+*.keystore
+*.p12
+*.p8
+*.mobileprovision
+key.properties
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+.env
+.env.*
+
+# Debug symbols from obfuscated builds
+symbols/
+
+# IDE and system
+.idea/
+*.iml
+.vscode/*
+!.vscode/launch.json
+.DS_Store
+Thumbs.db
+.claude/

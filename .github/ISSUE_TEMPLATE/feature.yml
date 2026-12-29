@@ -1,0 +1,36 @@
+name: Feature / Fitur
+description: Propose or plan a feature. / Usulkan atau rencanakan fitur.
+labels: [feature]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal / Tujuan
+      description: Who needs this, and what problem does it solve? / Siapa yang membutuhkan, dan masalah apa yang diselesaikan?
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria / Kriteria selesai
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: checkboxes
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - label: Android (Material 3)
+        - label: iOS (Cupertino)
+  - type: textarea
+    id: design
+    attributes:
+      label: Design / Desain
+      description: Sketch, screenshot, or link to the design guidelines. / Sketsa, tangkapan layar, atau tautan ke aturan desain.
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Data and permissions / Data dan izin
+      description: New personal data, permission, package, or network call? / Apakah ada data pribadi, izin, package, atau panggilan jaringan baru?

@@ -1,0 +1,119 @@
+{
+  "android": {
+    "fontFamily": "Roboto",
+    "headlineMedium": {
+      "size": 28,
+      "lineHeight": 36,
+      "weight": 400,
+      "emphasizedWeight": 500,
+      "tracking": 0
+    },
+    "titleLarge": {
+      "size": 22,
+      "lineHeight": 28,
+      "weight": 400,
+      "emphasizedWeight": 500,
+      "tracking": 0
+    },
+    "titleMedium": {
+      "size": 16,
+      "lineHeight": 24,
+      "weight": 500,
+      "emphasizedWeight": 700,
+      "tracking": 0.15
+    },
+    "titleSmall": {
+      "size": 14,
+      "lineHeight": 20,
+      "weight": 500,
+      "emphasizedWeight": 700,
+      "tracking": 0.1
+    },
+    "bodyLarge": {
+      "size": 16,
+      "lineHeight": 24,
+      "weight": 400,
+      "emphasizedWeight": 500,
+      "tracking": 0.5
+    },
+    "bodyMedium": {
+      "size": 14,
+      "lineHeight": 20,
+      "weight": 400,
+      "emphasizedWeight": 500,
+      "tracking": 0.25
+    },
+    "bodySmall": {
+      "size": 12,
+      "lineHeight": 16,
+      "weight": 400,
+      "emphasizedWeight": 500,
+      "tracking": 0.4
+    },
+    "labelLarge": {
+      "size": 14,
+      "lineHeight": 20,
+      "weight": 500,
+      "emphasizedWeight": 700,
+      "tracking": 0.1
+    },
+    "labelMedium": {
+      "size": 12,
+      "lineHeight": 16,
+      "weight": 500,
+      "emphasizedWeight": 700,
+      "tracking": 0.5
+    }
+  },
+  "ios": {
+    "fontFamily": "system (SF Pro)",
+    "pageTitle": {
+      "size": 34,
+      "lineHeight": 41,
+      "weight": 700,
+      "tracking": 0.4
+    },
+    "keyFigure": {
+      "size": 28,
+      "lineHeight": 34,
+      "weight": 700,
+      "tracking": 0.38
+    },
+    "headline": {
+      "size": 17,
+      "lineHeight": 22,
+      "weight": 600,
+      "tracking": -0.43
+    },
+    "body": {
+      "size": 17,
+      "lineHeight": 22,
+      "weight": 400,
+      "tracking": -0.43
+    },
+    "supporting": {
+      "size": 15,
+      "lineHeight": 20,
+      "weight": 400,
+      "tracking": -0.23
+    },
+    "note": {
+      "size": 13,
+      "lineHeight": 18,
+      "weight": 400,
+      "tracking": -0.08
+    },
+    "smallLabel": {
+      "size": 12,
+      "lineHeight": 16,
+      "weight": 600,
+      "tracking": 0
+    },
+    "tabLabel": {
+      "size": 11,
+      "lineHeight": 13,
+      "weight": 600,
+      "tracking": 0.06
+    }
+  }
+}
