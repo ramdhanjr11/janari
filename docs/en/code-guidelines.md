@@ -8,9 +8,9 @@ Readable beats clever. These rules apply to every pull request. The [architectur
 |---|---|
 | Single responsibility | A class has one reason to change. If its description needs "and", split it. |
 | Open/closed | Add a new implementation, such as another reminder type, instead of growing a `switch` in many places. |
-| Liskov substitution | A fake repository can replace the real one without the view model noticing. |
+| Liskov substitution | A fake repository can replace the real one without the cubit noticing. |
 | Interface segregation | Keep abstract classes small. Nobody implements methods they do not need. |
-| Dependency inversion | View models depend on abstract repositories passed in through the constructor. |
+| Dependency inversion | Cubits and blocs depend on abstract repositories passed in through the constructor. |
 | KISS | Choose the simplest solution that meets the acceptance criteria. |
 | DRY | Extract a rule once it is repeated a third time. Two similar lines are cheaper than a wrong abstraction. |
 | YAGNI | No options, parameters, or layers for needs that do not exist yet. |
@@ -34,7 +34,7 @@ A limit is a signal, not a goal. Do not cut one clear function into pieces that 
 ## Naming
 
 - Follow [Effective Dart](https://dart.dev/effective-dart). Code is in English; text shown to users comes from `l10n`.
-- Name classes after their component: `QadaScreen`, `QadaViewModel`, `QadaRepository`, `NotificationService`.
+- Name classes after their component: `QadaScreen`, `QadaCubit`, `RecitationBloc`, `QadaRepository`, `NotificationService`.
 - Files use `snake_case` and hold one main class.
 - Booleans read as a question: `isFasting`, `hasDebt`.
 - Keep Islamic terms as they are used in the app, such as `qada`, `tadarus`, `murajaah`. Do not mix them with translations.
@@ -49,6 +49,19 @@ A limit is a signal, not a goal. Do not cut one clear function into pieces that 
 - No expensive work in `build`. Long lists use a builder. Heavy work, such as speech recognition, runs in an isolate.
 - Colors, text styles, and spacing come from the theme. No hard-coded values in feature widgets.
 - Times and dates come from an injected clock, so prayer times can be tested.
+
+## Bloc and Cubit
+
+The [architecture](architecture.md#state-management) explains when to use which.
+
+- One state class per feature: an immutable `QadaState` with a `QadaStatus` of `initial`, `loading`, `success`, or `failure`.
+- Name events in the past tense: `RecitationStarted`, `RecitationHintRequested`. The base class is `sealed`.
+- Public cubit methods return `void` or `Future<void>`. Blocs have no public methods; the view only adds events.
+- Check `isClosed` before `emit` after every `await` in a cubit.
+- In widgets, use `context.read` in callbacks and `BlocBuilder` or `context.select` in `build`. Navigation and messages belong in `BlocListener`.
+- States hold data, not finished text or colors. The view takes those from `l10n` and the theme.
+- Do not use `hydrated_bloc`. Saved data belongs in the encrypted database.
+- A `BlocObserver` logs type names only, never the content of states or events, because they can hold health data.
 
 ## Error handling
 
@@ -67,10 +80,11 @@ A limit is a signal, not a goal. Do not cut one clear function into pieces that 
 
 | What | Test | Minimum |
 |---|---|---|
-| Service, repository, view model, use case | Unit test | Every public method, including failures |
+| Service, repository, cubit, bloc, use case | Unit test | Every public method, including failures |
 | View | Widget test on Material and Cupertino | Loading, empty, filled, and error states |
 | Main flows | Integration test | Log a fast, resume tadarus, complete a recitation |
 
+- Test cubits and blocs with `blocTest`, including the order of states.
 - Use fakes from `testing/` rather than mocks.
 - A bug fix starts with a test that fails because of the bug.
 - Test names describe behavior: `returns three days when four of seven are repaid`.
@@ -96,4 +110,4 @@ git config core.hooksPath .githooks   # once per clone
 sh tool/check.sh                      # run it yourself at any time
 ```
 
-The script checks the documentation, file length, formatting, static analysis, and tests. It needs [Node.js](https://nodejs.org) and Flutter. Do not skip it with `--no-verify`.
+The script checks the documentation, file length, formatting, static analysis, and tests. It needs [Node.js](https://nodejs.org), Flutter, and the bloc tools (`dart pub global activate bloc_tools`). Do not skip it with `--no-verify`.

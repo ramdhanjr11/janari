@@ -25,7 +25,7 @@
 
 | Page | Contents |
 |---|---|
-| [Architecture](docs/en/architecture.md) | MVVM layers, folders, and packages |
+| [Architecture](docs/en/architecture.md) | MVVM layers, Bloc and Cubit, folders, and packages |
 | [Code guidelines](docs/en/code-guidelines.md) | SOLID, KISS, DRY, size limits, testing |
 | [Design guidelines](docs/en/design-guidelines.md) | Screens, colors, type, components, accessibility |
 | [Security and privacy](docs/en/security.md) | Secrets, personal data, permissions, releases |

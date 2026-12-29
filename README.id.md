@@ -25,7 +25,7 @@
 
 | Halaman | Isi |
 |---|---|
-| [Arsitektur](docs/id/architecture.md) | Lapisan MVVM, folder, dan package |
+| [Arsitektur](docs/id/architecture.md) | Lapisan MVVM, Bloc dan Cubit, folder, dan package |
 | [Aturan kode](docs/id/code-guidelines.md) | SOLID, KISS, DRY, batas ukuran, pengujian |
 | [Aturan desain](docs/id/design-guidelines.md) | Layar, warna, huruf, komponen, aksesibilitas |
 | [Keamanan dan privasi](docs/id/security.md) | Rahasia, data pribadi, izin, rilis |
