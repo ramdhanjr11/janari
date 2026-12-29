@@ -8,9 +8,9 @@ Mudah dibaca lebih penting daripada terlihat pintar. Aturan ini berlaku untuk se
 |---|---|
 | Single responsibility | Satu kelas punya satu alasan untuk berubah. Jika penjelasannya butuh kata "dan", pisahkan. |
 | Open/closed | Tambahkan implementasi baru, misalnya jenis pengingat lain, bukan memperpanjang `switch` di banyak tempat. |
-| Liskov substitution | Repository palsu bisa menggantikan yang asli tanpa disadari view model. |
+| Liskov substitution | Repository palsu bisa menggantikan yang asli tanpa disadari cubit. |
 | Interface segregation | Kelas abstrak tetap kecil. Tidak ada yang dipaksa membuat method yang tidak dibutuhkan. |
-| Dependency inversion | View model bergantung pada repository abstrak yang diberikan lewat constructor. |
+| Dependency inversion | Cubit dan bloc bergantung pada repository abstrak yang diberikan lewat constructor. |
 | KISS | Pilih solusi paling sederhana yang memenuhi kriteria selesai. |
 | DRY | Satukan aturan saat terulang untuk ketiga kalinya. Dua baris mirip lebih murah daripada abstraksi yang keliru. |
 | YAGNI | Jangan membuat opsi, parameter, atau lapisan untuk kebutuhan yang belum ada. |
@@ -34,7 +34,7 @@ Batas adalah peringatan, bukan target. Jangan memotong satu fungsi yang jelas me
 ## Penamaan
 
 - Ikuti [Effective Dart](https://dart.dev/effective-dart). Kode berbahasa Inggris; teks untuk pengguna berasal dari `l10n`.
-- Namai kelas sesuai komponennya: `QadaScreen`, `QadaViewModel`, `QadaRepository`, `NotificationService`.
+- Namai kelas sesuai komponennya: `QadaScreen`, `QadaCubit`, `RecitationBloc`, `QadaRepository`, `NotificationService`.
 - Berkas memakai `snake_case` dan berisi satu kelas utama.
 - Boolean dibaca seperti pertanyaan: `isFasting`, `hasDebt`.
 - Istilah Islam dipakai sebagaimana di aplikasi, misalnya `qada`, `tadarus`, `murajaah`. Jangan dicampur dengan terjemahannya.
@@ -49,6 +49,19 @@ Batas adalah peringatan, bukan target. Jangan memotong satu fungsi yang jelas me
 - Jangan melakukan pekerjaan berat di `build`. Daftar panjang memakai builder. Pekerjaan berat, seperti pengenalan suara, berjalan di isolate.
 - Warna, gaya huruf, dan jarak diambil dari tema. Jangan menulis nilainya langsung di widget fitur.
 - Waktu dan tanggal berasal dari clock yang diberikan dari luar, supaya jadwal salat bisa diuji.
+
+## Bloc dan Cubit
+
+[Arsitektur](architecture.md#state-management) menjelaskan kapan memakai yang mana.
+
+- Satu kelas state per fitur: `QadaState` yang immutable dengan `QadaStatus` berisi `initial`, `loading`, `success`, atau `failure`.
+- Nama event memakai bentuk lampau: `RecitationStarted`, `RecitationHintRequested`. Kelas dasarnya `sealed`.
+- Method publik cubit mengembalikan `void` atau `Future<void>`. Bloc tidak punya method publik; view hanya mengirim event.
+- Periksa `isClosed` sebelum `emit` setelah setiap `await` di cubit.
+- Di widget, pakai `context.read` di callback, serta `BlocBuilder` atau `context.select` di `build`. Navigasi dan pesan ditangani `BlocListener`.
+- State berisi data, bukan teks jadi atau warna. View mengambilnya dari `l10n` dan tema.
+- Jangan memakai `hydrated_bloc`. Data yang disimpan tempatnya di database terenkripsi.
+- `BlocObserver` hanya mencatat nama tipe, tidak pernah isi state atau event, karena isinya bisa berupa data kesehatan.
 
 ## Penanganan error
 
@@ -67,10 +80,11 @@ Batas adalah peringatan, bukan target. Jangan memotong satu fungsi yang jelas me
 
 | Bagian | Jenis tes | Minimum |
 |---|---|---|
-| Service, repository, view model, use case | Unit test | Setiap method publik, termasuk saat gagal |
+| Service, repository, cubit, bloc, use case | Unit test | Setiap method publik, termasuk saat gagal |
 | View | Widget test untuk Material dan Cupertino | Keadaan memuat, kosong, terisi, dan gagal |
 | Alur utama | Integration test | Mencatat puasa, melanjutkan tadarus, menyelesaikan setoran |
 
+- Uji cubit dan bloc dengan `blocTest`, termasuk urutan state-nya.
 - Pakai fake dari `testing/`, bukan mock.
 - Perbaikan bug dimulai dengan tes yang gagal karena bug itu.
 - Nama tes menjelaskan perilaku: `returns three days when four of seven are repaid`.
@@ -96,4 +110,4 @@ git config core.hooksPath .githooks   # sekali untuk setiap clone
 sh tool/check.sh                      # bisa dijalankan kapan saja
 ```
 
-Skrip ini memeriksa dokumentasi, panjang berkas, format, analisis statis, dan tes. Skrip membutuhkan [Node.js](https://nodejs.org) dan Flutter. Jangan melewatinya dengan `--no-verify`.
+Skrip ini memeriksa dokumentasi, panjang berkas, format, analisis statis, dan tes. Skrip membutuhkan [Node.js](https://nodejs.org), Flutter, dan alat bloc (`dart pub global activate bloc_tools`). Jangan melewatinya dengan `--no-verify`.

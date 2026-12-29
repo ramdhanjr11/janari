@@ -1,18 +1,18 @@
 # Arsitektur
 
-Janari mengikuti [panduan arsitektur resmi Flutter](https://docs.flutter.dev/app-architecture): MVVM dengan lapisan UI, lapisan data, dan lapisan domain yang ditambahkan hanya jika diperlukan.
+Janari mengikuti [panduan arsitektur resmi Flutter](https://docs.flutter.dev/app-architecture): MVVM dengan lapisan UI, lapisan data, dan lapisan domain yang ditambahkan hanya jika diperlukan. State dikelola dengan [Bloc dan Cubit](https://bloclibrary.dev): di proyek ini, cubit atau bloc berperan sebagai view model. Panduan Flutter menyerahkan pilihan state management [kepada setiap tim](https://docs.flutter.dev/app-architecture/recommendations).
 
 ## Lapisan
 
 | Komponen | Tanggung jawab | Boleh memakai | Dilarang |
 |---|---|---|---|
-| View | Menampilkan state dan mengirim aksi pengguna | View model miliknya | Berisi logika bisnis atau memanggil repository |
-| View model | Mengubah data aplikasi menjadi state UI dan menyediakan command | Repository, use case | Mengimpor widget atau memakai `BuildContext` |
-| Use case (opsional) | Menggabungkan beberapa repository atau logika yang dipakai banyak view model | Repository | Menyimpan state UI |
+| View | Menampilkan state dan mengirim aksi pengguna | Cubit atau bloc miliknya | Berisi logika bisnis atau memanggil repository |
+| Cubit atau bloc | Mengubah data aplikasi menjadi state UI yang immutable | Repository, use case | Mengimpor Flutter, memakai `BuildContext`, atau mengenal cubit atau bloc lain |
+| Use case (opsional) | Menggabungkan beberapa repository atau logika yang dipakai banyak cubit atau bloc | Repository | Menyimpan state UI |
 | Repository | Satu sumber kebenaran untuk satu jenis data: cache, coba ulang, pemetaan ke model domain | Service | Mengenal repository lain |
 | Service | Membungkus satu sumber data, misalnya database, API platform, atau model suara | Sumber datanya | Menyimpan state |
 
-Data mengalir satu arah: service → repository → view model → view. Aksi pengguna kembali lewat command.
+Data mengalir satu arah: service → repository → cubit atau bloc → view. View membalas dengan memanggil method cubit atau mengirim event ke bloc.
 
 ## Struktur folder
 
@@ -24,7 +24,7 @@ lib/
   config/                   AppConfig dan pengaturan dependency
   routing/                  rute go_router
   l10n/                     teks bahasa Indonesia dan Inggris
-  utils/                    Result, Command
+  utils/                    Result
   domain/
     models/                 model yang tidak bisa diubah (immutable)
     use_cases/              hanya jika diperlukan
@@ -37,7 +37,8 @@ lib/
       themes/               palet waktu salat dan huruf
       ui/                   widget bersama
     <fitur>/
-      view_models/          <fitur>_view_model.dart
+      cubit/                <fitur>_cubit.dart, <fitur>_state.dart
+      bloc/                 pengganti cubit/ jika butuh event
       widgets/              <fitur>_screen.dart
         material/           tampilan Android
         cupertino/          tampilan iOS
@@ -47,20 +48,21 @@ testing/                    fake dan contoh model
 
 ## Satu fitur, dua platform
 
-Android memakai Material 3 dan iOS memakai Cupertino. Keduanya berbagi satu view model, jadi sebuah aturan cukup ditulis dan diuji sekali.
+Android memakai Material 3 dan iOS memakai Cupertino. Keduanya berbagi satu cubit atau bloc, jadi sebuah aturan cukup ditulis dan diuji sekali.
 
-- `<fitur>_screen.dart` menerima view model dan memilih tampilan sesuai platform. Hanya di sini sebuah fitur boleh memeriksa platform.
-- Tampilan per platform hanya berisi tata letak. Jika keduanya perlu perhitungan yang sama, tempatnya di view model.
+- `<fitur>_screen.dart` membuat cubit atau bloc dengan `BlocProvider` dan memilih tampilan sesuai platform. Hanya di sini sebuah fitur boleh memeriksa platform.
+- Tampilan per platform hanya berisi tata letak. Jika keduanya perlu perhitungan yang sama, tempatnya di cubit atau bloc.
 - Jangan memaksakan satu tata letak untuk dua platform. Masing-masing mengikuti bagiannya di [aturan desain](design-guidelines.md).
 
 ## Package
 
 | Kebutuhan | Package | Status |
 |---|---|---|
-| Dependency injection | `provider` | Disarankan panduan Flutter |
+| State dan dependency injection | `flutter_bloc` | Dipilih untuk proyek ini |
+| Urutan event di bloc | `bloc_concurrency` | Ditambahkan bersama bloc pertama |
+| Tes dan lint untuk bloc | `bloc_test`, `bloc_lint` | Dipilih untuk proyek ini, hanya untuk pengembangan |
 | Navigasi | `go_router` | Disarankan panduan Flutter |
 | Model immutable | `freezed` | Disarankan panduan Flutter |
-| State | `ChangeNotifier` dan `Listenable` | Bagian dari Flutter SDK |
 | Lint | `flutter_lints` | Disarankan panduan Flutter |
 | Widget Material 3 dan Cupertino | `material_ui`, `cupertino_ui` | Usulan, dipastikan saat membuat kerangka |
 | Menu dan kontrol asli iOS 26 | `adaptive_platform_ui` | Usulan, uji dulu di iPhone asli |
@@ -68,31 +70,82 @@ Android memakai Material 3 dan iOS memakai Cupertino. Keduanya berbagi satu view
 
 Menambah package lain harus disertai alasan di pull request. Lihat [dependency](code-guidelines.md#dependency).
 
-## Result dan command
+## State management
 
-Repository dan service mengembalikan `Result`, bukan melempar exception antar-lapisan. View model menyediakan aksi pengguna sebagai command, yang mencegah ketukan ganda serta melaporkan status berjalan dan gagal. Kedua pola ini berasal dari [pola desain resmi](https://docs.flutter.dev/app-architecture/design-patterns).
+Mulai dengan cubit. Pilih bloc hanya jika sedikitnya satu hal ini berlaku:
+
+- Event datang sebagai stream atau urutannya penting, misalnya kata yang dikenali, jeda, dan petunjuk.
+- Penting untuk mengetahui event apa yang menyebabkan perubahan, bukan hanya state barunya.
+- Event perlu ditunda (debounce), diabaikan, atau dimulai ulang.
+
+| Fitur | Pilihan | Alasan |
+|---|---|---|
+| Puasa, qada, tadarus, murajaah, pengaturan | Cubit | Aksi sederhana pada data tersimpan |
+| Tema waktu salat | Cubit | Satu nilai yang berubah mengikuti jam |
+| Setoran suara | Bloc | Kata, jeda, dan petunjuk datang bersamaan |
+
+### Cubit
+
+Repository dan service mengembalikan `Result`, bukan melempar exception antar-lapisan, sesuai [pola Result resmi](https://docs.flutter.dev/app-architecture/design-patterns/result). Cubit mengubahnya menjadi state. Baris pertama `load` mencegah ketukan ganda.
 
 ```dart
-class QadaViewModel extends ChangeNotifier {
-  QadaViewModel({required QadaRepository qadaRepository})
-      : _qadaRepository = qadaRepository {
-    load = Command0(_load)..execute();
-  }
+class QadaCubit extends Cubit<QadaState> {
+  QadaCubit({required QadaRepository qadaRepository})
+      : _qadaRepository = qadaRepository,
+        super(const QadaState());
 
   final QadaRepository _qadaRepository;
-  late final Command0<void> load;
 
-  QadaSummary? _summary;
-  QadaSummary? get summary => _summary;
-
-  Future<Result<void>> _load() async {
+  Future<void> load() async {
+    if (state.status == QadaStatus.loading) return;
+    emit(state.copyWith(status: QadaStatus.loading));
     final result = await _qadaRepository.getSummary();
-    if (result case Ok(:final value)) _summary = value;
-    notifyListeners();
-    return result;
+    if (isClosed) return;
+    switch (result) {
+      case Ok(:final value):
+        emit(state.copyWith(status: QadaStatus.success, summary: value));
+      case Error():
+        emit(state.copyWith(status: QadaStatus.failure));
+    }
   }
 }
 ```
+
+### Bloc
+
+```dart
+class RecitationBloc extends Bloc<RecitationEvent, RecitationState> {
+  RecitationBloc({required RecitationRepository recitationRepository})
+      : _recitationRepository = recitationRepository,
+        super(const RecitationState()) {
+    on<RecitationStarted>(_onStarted, transformer: restartable());
+    on<RecitationHintRequested>(_onHintRequested, transformer: droppable());
+  }
+
+  final RecitationRepository _recitationRepository;
+
+  Future<void> _onStarted(
+    RecitationStarted event,
+    Emitter<RecitationState> emit,
+  ) {
+    emit(const RecitationState());
+    return emit.forEach(
+      _recitationRepository.recite(event.range),
+      onData: (word) => state.copyWith(words: [...state.words, word]),
+    );
+  }
+
+  // _onHintRequested reveals one word.
+}
+```
+
+### Berbagi data antarfitur
+
+Cubit atau bloc tidak pernah menyimpan atau mendengarkan yang lain. Jika dua fitur butuh data yang sama, keduanya mendengarkan stream dari repository yang sama. Misalnya, beranda dan layar puasa sama-sama mengikuti `QadaRepository`, sehingga sisa utangnya selalu sama.
+
+### Dependency injection
+
+`config/` membuat service dan memberikannya ke repository. `MultiRepositoryProvider` menyediakan repository di atas aplikasi. Setiap layar membuat cubit atau bloc miliknya, yang ditutup saat layar dihapus. Hanya state untuk seluruh aplikasi, misalnya tema, yang disediakan di atas router.
 
 ## Utamakan offline
 
