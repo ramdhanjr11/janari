@@ -2,7 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:janari/main.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../testing/locale.dart';
+
 void main() {
+  setUp(useIndonesian);
+
   testWidgets('opens home and reaches the four main tabs', (tester) async {
     await tester.pumpWidget(const JanariApp());
     await tester.pumpAndSettle();

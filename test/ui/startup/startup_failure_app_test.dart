@@ -1,7 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:janari/ui/startup/widgets/startup_failure_app.dart';
 
+import '../../../testing/locale.dart';
+
 void main() {
+  setUp(useIndonesian);
+
   testWidgets('deletes old records only after confirmation', (tester) async {
     var startedOver = 0;
     await tester.pumpWidget(

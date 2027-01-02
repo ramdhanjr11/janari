@@ -1,0 +1,16 @@
+{
+  "@@locale": "en",
+  "tabHome": "Home",
+  "tabMemorization": "Memorization",
+  "tabTadarus": "Tadarus",
+  "tabFasting": "Fasting",
+  "retry": "Try again",
+  "cancel": "Cancel",
+  "startupFailureTitle": "Your records cannot be opened yet",
+  "startupFailureUnreadable": "The key for the records on this phone is gone, so the old records can no longer be read.",
+  "startupFailureTemporary": "Your records are still saved. Please try again in a moment.",
+  "startOver": "Start over",
+  "startOverConfirmTitle": "Delete the old records?",
+  "startOverConfirmBody": "The old records cannot be brought back.",
+  "deleteRecords": "Delete records"
+}
