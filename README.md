@@ -31,6 +31,7 @@
 | [Security and privacy](docs/en/security.md) | Secrets, personal data, permissions, releases |
 | [Environments](docs/en/environments.md) | SIT, production, dart defines, Firebase |
 | [Workflow](docs/en/workflow.md) | Branches, pull requests, releases |
+| [Licenses of content](docs/en/licenses.md) | Quran text, fonts, audio, speech models |
 
 ## Get started
 
