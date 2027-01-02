@@ -27,7 +27,7 @@ Perubahan yang melanggar salah satu janji ini ditolak, walaupun bermanfaat.
 | Kemajuan tadarus dan hafalan | Pribadi | Tetap di HP |
 
 - Simpan kunci enkripsi di Android Keystore atau iOS Keychain. Jangan membuat kriptografi sendiri.
-- Keluarkan data sensitif dari pencadangan cloud otomatis.
+- Keluarkan data sensitif dari pencadangan cloud otomatis. Database juga tidak ikut saat pindah HP, karena kuncinya tidak pernah meninggalkan HP lama.
 - Pengguna bisa menghapus semua datanya dari dalam aplikasi.
 
 ## Izin
