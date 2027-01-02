@@ -4,6 +4,7 @@ import 'package:janari/config/app_config.dart';
 import 'package:janari/config/app_logging.dart';
 import 'package:janari/config/dependencies.dart';
 import 'package:janari/data/services/database/database_opener.dart';
+import 'package:janari/l10n/l10n.dart';
 import 'package:janari/routing/router.dart';
 import 'package:janari/ui/startup/widgets/startup_failure_app.dart';
 import 'package:janari/utils/app_bloc_observer.dart';
@@ -63,6 +64,11 @@ class _JanariAppState extends State<JanariApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(title: 'Janari', routerConfig: _router);
+    return MaterialApp.router(
+      title: 'Janari',
+      routerConfig: _router,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+    );
   }
 }

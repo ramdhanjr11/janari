@@ -1,0 +1,8 @@
+arb-dir: lib/l10n
+template-arb-file: app_id.arb
+output-dir: lib/l10n/generated
+output-localization-file: app_localizations.dart
+nullable-getter: false
+format: true
+# The first language is used when the phone uses neither of them.
+preferred-supported-locales: [id]

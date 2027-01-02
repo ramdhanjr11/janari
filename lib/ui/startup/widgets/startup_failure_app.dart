@@ -1,3 +1,4 @@
+import 'package:janari/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Replaces the app when the saved records cannot be opened.
@@ -17,6 +18,8 @@ class StartupFailureApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: _StartupFailureScreen(
         canStartOver: canStartOver,
         onRetry: onRetry,
@@ -47,22 +50,21 @@ class _StartupFailureScreen extends StatelessWidget {
             child: Column(
               spacing: 16,
               children: [
-                const Text('Catatan belum bisa dibuka'),
+                Text(context.l10n.startupFailureTitle),
                 Text(
                   canStartOver
-                      ? 'Kunci catatan di HP ini sudah tidak ada, jadi '
-                            'catatan lama tidak bisa dibaca lagi.'
-                      : 'Catatanmu masih tersimpan. Coba lagi sebentar lagi.',
+                      ? context.l10n.startupFailureUnreadable
+                      : context.l10n.startupFailureTemporary,
                   textAlign: TextAlign.center,
                 ),
                 FilledButton(
                   onPressed: onRetry,
-                  child: const Text('Coba lagi'),
+                  child: Text(context.l10n.retry),
                 ),
                 if (canStartOver)
                   TextButton(
                     onPressed: () => _confirm(context),
-                    child: const Text('Mulai dari awal'),
+                    child: Text(context.l10n.startOver),
                   ),
               ],
             ),
@@ -76,16 +78,16 @@ class _StartupFailureScreen extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Hapus catatan lama?'),
-        content: const Text('Catatan lama tidak bisa dikembalikan.'),
+        title: Text(context.l10n.startOverConfirmTitle),
+        content: Text(context.l10n.startOverConfirmBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Batal'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Hapus catatan'),
+            child: Text(context.l10n.deleteRecords),
           ),
         ],
       ),

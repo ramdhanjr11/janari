@@ -1,0 +1,16 @@
+{
+  "@@locale": "id",
+  "tabHome": "Beranda",
+  "tabMemorization": "Hafalan",
+  "tabTadarus": "Tadarus",
+  "tabFasting": "Puasa",
+  "retry": "Coba lagi",
+  "cancel": "Batal",
+  "startupFailureTitle": "Catatan belum bisa dibuka",
+  "startupFailureUnreadable": "Kunci catatan di HP ini sudah tidak ada, jadi catatan lama tidak bisa dibaca lagi.",
+  "startupFailureTemporary": "Catatanmu masih tersimpan. Coba lagi sebentar lagi.",
+  "startOver": "Mulai dari awal",
+  "startOverConfirmTitle": "Hapus catatan lama?",
+  "startOverConfirmBody": "Catatan lama tidak bisa dikembalikan.",
+  "deleteRecords": "Hapus catatan"
+}

@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:janari/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Shows the selected section above the main navigation.
@@ -15,26 +16,26 @@ class AppShell extends StatelessWidget {
         selectedIndex: shell.currentIndex,
         onDestinationSelected: (index) =>
             shell.goBranch(index, initialLocation: index == shell.currentIndex),
-        destinations: const [
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home_rounded),
-            label: 'Beranda',
+            icon: const Icon(Icons.home_outlined),
+            selectedIcon: const Icon(Icons.home_rounded),
+            label: context.l10n.tabHome,
           ),
           NavigationDestination(
-            icon: Icon(Icons.mic_none_rounded),
-            selectedIcon: Icon(Icons.mic_rounded),
-            label: 'Hafalan',
+            icon: const Icon(Icons.mic_none_rounded),
+            selectedIcon: const Icon(Icons.mic_rounded),
+            label: context.l10n.tabMemorization,
           ),
           NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book_rounded),
-            label: 'Tadarus',
+            icon: const Icon(Icons.menu_book_outlined),
+            selectedIcon: const Icon(Icons.menu_book_rounded),
+            label: context.l10n.tabTadarus,
           ),
           NavigationDestination(
-            icon: Icon(Icons.nightlight_outlined),
-            selectedIcon: Icon(Icons.nightlight_round),
-            label: 'Puasa',
+            icon: const Icon(Icons.nightlight_outlined),
+            selectedIcon: const Icon(Icons.nightlight_round),
+            label: context.l10n.tabFasting,
           ),
         ],
       ),

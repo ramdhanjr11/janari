@@ -64,6 +64,7 @@ Android uses Material 3 and iOS uses Cupertino. Both views share one cubit or bl
 | Navigation | `go_router` | Recommended by the Flutter guide |
 | Immutable models | `freezed` | Recommended by the Flutter guide |
 | Logging | `logging` | By the Dart team; levels follow `LOG_LEVEL` |
+| Translations | `flutter_localizations`, `intl` | Recommended by Flutter; run `flutter gen-l10n` after editing `lib/l10n/*.arb` |
 | Lints | `flutter_lints` | Recommended by the Flutter guide |
 | Material 3 and Cupertino widgets | `material_ui`, `cupertino_ui` | Chosen for this project; `cupertino_ui` is added with the first iOS screen |
 | Native iOS 26 bars and controls | `adaptive_platform_ui` | Proposed, test on a real iPhone first |
