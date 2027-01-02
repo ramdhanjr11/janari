@@ -31,6 +31,7 @@
 | [Keamanan dan privasi](docs/id/security.md) | Rahasia, data pribadi, izin, rilis |
 | [Environment](docs/id/environments.md) | SIT, production, dart define, Firebase |
 | [Alur kerja](docs/id/workflow.md) | Branch, pull request, rilis |
+| [Lisensi konten](docs/id/licenses.md) | Teks Al-Qur'an, huruf, audio, model suara |
 
 ## Memulai
 
