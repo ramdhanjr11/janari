@@ -21,6 +21,9 @@ node tool/check_docs.mjs
 echo "== File length"
 node tool/check_file_length.mjs
 
+echo "== Android permissions"
+node tool/check_permissions.mjs
+
 if [ ! -f pubspec.yaml ]; then
   echo "No pubspec.yaml yet, Flutter checks skipped"
   exit 0
