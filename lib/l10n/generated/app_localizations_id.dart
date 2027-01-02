@@ -13,6 +13,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get tabHome => 'Beranda';
 
   @override
+  String get tabToday => 'Hari Ini';
+
+  @override
   String get tabMemorization => 'Hafalan';
 
   @override

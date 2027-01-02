@@ -101,6 +101,12 @@ abstract class AppLocalizations {
   /// **'Beranda'**
   String get tabHome;
 
+  /// No description provided for @tabToday.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari Ini'**
+  String get tabToday;
+
   /// No description provided for @tabMemorization.
   ///
   /// In id, this message translates to:

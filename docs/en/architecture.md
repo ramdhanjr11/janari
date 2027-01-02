@@ -50,7 +50,7 @@ testing/                    fakes and sample models
 
 Android uses Material 3 and iOS uses Cupertino. Both views share one cubit or bloc, so a rule is written and tested once.
 
-- `<feature>_screen.dart` creates the cubit or bloc with `BlocProvider` and picks the view for the platform. This is the only place in a feature that checks the platform.
+- `<feature>_screen.dart` creates the cubit or bloc with `BlocProvider` and picks the view for the platform. It uses `AdaptiveView`, the only place that checks the platform.
 - Platform views contain layout only. If both need the same calculation, it belongs in the cubit or bloc.
 - Do not force one layout on both platforms. Each follows its own section of the [design guidelines](design-guidelines.md).
 
@@ -67,6 +67,7 @@ Android uses Material 3 and iOS uses Cupertino. Both views share one cubit or bl
 | Translations | `flutter_localizations`, `intl` | Recommended by Flutter; run `flutter gen-l10n` after editing `lib/l10n/*.arb` |
 | Lints | `flutter_lints` | Recommended by the Flutter guide |
 | Material 3 and Cupertino widgets | `material_ui`, `cupertino_ui` | Chosen for this project |
+| iOS icons | `cupertino_icons` | By the Flutter team |
 | Native iOS 26 bars and controls | `adaptive_platform_ui` | Proposed, test on a real iPhone first |
 | Local database | `drift`, `sqlite3` | Chosen: typed queries, streams for shared data, and tested migrations |
 | Database encryption | SQLite3 Multiple Ciphers, through the `sqlite3` build hook | Chosen: `sqlcipher_flutter_libs` has reached its end of life, and this option needs no extra plugin |

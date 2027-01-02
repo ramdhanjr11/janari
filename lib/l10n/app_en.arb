@@ -1,6 +1,7 @@
 {
   "@@locale": "en",
   "tabHome": "Home",
+  "tabToday": "Today",
   "tabMemorization": "Memorization",
   "tabTadarus": "Tadarus",
   "tabFasting": "Fasting",

@@ -1,6 +1,8 @@
+import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
-import 'package:janari/l10n/l10n.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:janari/ui/core/ui/adaptive_view.dart';
+import 'package:janari/ui/shell/widgets/cupertino/cupertino_shell.dart';
+import 'package:janari/ui/shell/widgets/material/material_shell.dart';
 
 /// Shows the selected section above the main navigation.
 class AppShell extends StatelessWidget {
@@ -10,35 +12,21 @@ class AppShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: shell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: shell.currentIndex,
-        onDestinationSelected: (index) =>
-            shell.goBranch(index, initialLocation: index == shell.currentIndex),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: const Icon(Icons.home_rounded),
-            label: context.l10n.tabHome,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.mic_none_rounded),
-            selectedIcon: const Icon(Icons.mic_rounded),
-            label: context.l10n.tabMemorization,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.menu_book_outlined),
-            selectedIcon: const Icon(Icons.menu_book_rounded),
-            label: context.l10n.tabTadarus,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.nightlight_outlined),
-            selectedIcon: const Icon(Icons.nightlight_round),
-            label: context.l10n.tabFasting,
-          ),
-        ],
+    return AdaptiveView(
+      material: (_) => MaterialShell(
+        currentIndex: shell.currentIndex,
+        onSelected: _select,
+        child: shell,
+      ),
+      cupertino: (_) => CupertinoShell(
+        currentIndex: shell.currentIndex,
+        onSelected: _select,
+        child: shell,
       ),
     );
   }
+
+  /// Tapping the active tab again returns to the first page of that tab.
+  void _select(int index) =>
+      shell.goBranch(index, initialLocation: index == shell.currentIndex);
 }
