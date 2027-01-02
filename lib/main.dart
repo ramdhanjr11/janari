@@ -3,16 +3,46 @@ import 'package:go_router/go_router.dart';
 import 'package:janari/config/app_config.dart';
 import 'package:janari/config/app_logging.dart';
 import 'package:janari/config/dependencies.dart';
+import 'package:janari/data/services/database/database_opener.dart';
 import 'package:janari/routing/router.dart';
+import 'package:janari/ui/startup/widgets/startup_failure_app.dart';
 import 'package:janari/utils/app_bloc_observer.dart';
+import 'package:janari/utils/result.dart';
+import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 
-void main() {
+Future<void> main() async {
   // Stops a misconfigured build before anything is shown.
   final config = AppConfig.fromEnvironment();
   configureLogging(config);
   Bloc.observer = const AppBlocObserver();
-  runApp(AppDependencies(config: config, child: const JanariApp()));
+  WidgetsFlutterBinding.ensureInitialized();
+  await _start(config, DatabaseOpener());
+}
+
+Future<void> _start(AppConfig config, DatabaseOpener opener) async {
+  switch (await opener.open()) {
+    case Ok(value: final database):
+      runApp(
+        AppDependencies(
+          config: config,
+          database: database,
+          child: const JanariApp(),
+        ),
+      );
+    case Error(:final error):
+      Logger('Startup').severe('Could not open the database', error);
+      runApp(
+        StartupFailureApp(
+          canStartOver: error is UnreadableDataException,
+          onRetry: () => _start(config, opener),
+          onStartOver: () async {
+            await opener.discard();
+            await _start(config, opener);
+          },
+        ),
+      );
+  }
 }
 
 class JanariApp extends StatefulWidget {

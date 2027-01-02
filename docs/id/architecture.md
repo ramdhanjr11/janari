@@ -67,7 +67,10 @@ Android memakai Material 3 dan iOS memakai Cupertino. Keduanya berbagi satu cubi
 | Lint | `flutter_lints` | Disarankan panduan Flutter |
 | Widget Material 3 dan Cupertino | `material_ui`, `cupertino_ui` | Dipilih untuk proyek ini; `cupertino_ui` ditambahkan bersama layar iOS pertama |
 | Menu dan kontrol asli iOS 26 | `adaptive_platform_ui` | Usulan, uji dulu di iPhone asli |
-| Database lokal | `drift` | Usulan, dipastikan di issue penyimpanan |
+| Database lokal | `drift`, `sqlite3` | Dipilih: query bertipe, stream untuk data bersama, dan migrasi yang teruji |
+| Enkripsi database | SQLite3 Multiple Ciphers, lewat build hook `sqlite3` | Dipilih: `sqlcipher_flutter_libs` sudah tidak dikembangkan, dan pilihan ini tidak butuh plugin tambahan |
+| Kunci enkripsi | `flutter_secure_storage` | Dipilih: menyimpan kunci di Android Keystore dan iOS Keychain |
+| Lokasi berkas | `path_provider`, `path` | Dari tim Flutter dan Dart |
 
 Menambah package lain harus disertai alasan di pull request. Lihat [dependency](code-guidelines.md#dependency).
 
@@ -151,3 +154,5 @@ Cubit atau bloc tidak pernah menyimpan atau mendengarkan yang lain. Jika dua fit
 ## Utamakan offline
 
 Semua fitur inti berjalan tanpa internet dan tanpa akun. Database di HP adalah sumber kebenaran. Suara diproses di HP dan tidak pernah diunggah.
+
+Setelah mengubah tabel, naikkan `schemaVersion`, tambahkan migrasinya, lalu jalankan `sh tool/update_schema.sh`. Skrip ini membuat ulang kode dan mencatat skemanya, lalu tes membuka database dari setiap versi sebelumnya.

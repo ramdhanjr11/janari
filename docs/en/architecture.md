@@ -67,7 +67,10 @@ Android uses Material 3 and iOS uses Cupertino. Both views share one cubit or bl
 | Lints | `flutter_lints` | Recommended by the Flutter guide |
 | Material 3 and Cupertino widgets | `material_ui`, `cupertino_ui` | Chosen for this project; `cupertino_ui` is added with the first iOS screen |
 | Native iOS 26 bars and controls | `adaptive_platform_ui` | Proposed, test on a real iPhone first |
-| Local database | `drift` | Proposed, confirm in the storage issue |
+| Local database | `drift`, `sqlite3` | Chosen: typed queries, streams for shared data, and tested migrations |
+| Database encryption | SQLite3 Multiple Ciphers, through the `sqlite3` build hook | Chosen: `sqlcipher_flutter_libs` has reached its end of life, and this option needs no extra plugin |
+| Encryption key | `flutter_secure_storage` | Chosen: keeps the key in Android Keystore and iOS Keychain |
+| File locations | `path_provider`, `path` | By the Flutter and Dart teams |
 
 Adding any other package needs a reason in the pull request. See [dependencies](code-guidelines.md#dependencies).
 
@@ -151,3 +154,5 @@ A cubit or bloc never holds or listens to another one. When two features need th
 ## Offline first
 
 Every core feature works without an internet connection or an account. The database on the phone is the source of truth. Voice is processed on the phone and is never uploaded.
+
+After changing a table, raise `schemaVersion`, add the migration, and run `sh tool/update_schema.sh`. It regenerates the code and records the schema, and the tests then open a database from every earlier version.

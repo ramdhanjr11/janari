@@ -27,7 +27,7 @@ A change that breaks one of these promises is rejected, even if it is useful.
 | Tadarus and memorization progress | Personal | Stay on the phone |
 
 - Keep encryption keys in Android Keystore or iOS Keychain. Do not write your own cryptography.
-- Exclude sensitive data from automatic cloud backup.
+- Exclude sensitive data from automatic cloud backup. The database is also left out of transfers to a new phone, because its key never leaves the old one.
 - People can delete all of their data from inside the app.
 
 ## Permissions
