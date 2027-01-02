@@ -1,5 +1,5 @@
+import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
-import 'package:janari/l10n/l10n.dart';
 import 'package:janari/routing/routes.dart';
 import 'package:janari/ui/shell/widgets/app_shell.dart';
 import 'package:janari/ui/shell/widgets/placeholder_screen.dart';
@@ -11,23 +11,30 @@ GoRouter createRouter({String initialLocation = Routes.home}) => GoRouter(
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => AppShell(shell: shell),
       branches: [
-        _tab(Routes.home, (l10n) => l10n.tabHome),
-        _tab(Routes.memorization, (l10n) => l10n.tabMemorization),
-        _tab(Routes.tadarus, (l10n) => l10n.tabTadarus),
-        _tab(Routes.fasting, (l10n) => l10n.tabFasting),
+        _tab(
+          Routes.home,
+          PlaceholderScreen(
+            materialTitle: (l10n) => l10n.tabHome,
+            cupertinoTitle: (l10n) => l10n.tabToday,
+          ),
+        ),
+        _tab(
+          Routes.memorization,
+          PlaceholderScreen(materialTitle: (l10n) => l10n.tabMemorization),
+        ),
+        _tab(
+          Routes.tadarus,
+          PlaceholderScreen(materialTitle: (l10n) => l10n.tabTadarus),
+        ),
+        _tab(
+          Routes.fasting,
+          PlaceholderScreen(materialTitle: (l10n) => l10n.tabFasting),
+        ),
       ],
     ),
   ],
 );
 
-StatefulShellBranch _tab(
-  String path,
-  String Function(AppLocalizations) titleOf,
-) => StatefulShellBranch(
-  routes: [
-    GoRoute(
-      path: path,
-      builder: (context, state) => PlaceholderScreen(titleOf: titleOf),
-    ),
-  ],
+StatefulShellBranch _tab(String path, Widget screen) => StatefulShellBranch(
+  routes: [GoRoute(path: path, builder: (context, state) => screen)],
 );

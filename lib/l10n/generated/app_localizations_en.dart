@@ -13,6 +13,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabHome => 'Home';
 
   @override
+  String get tabToday => 'Today';
+
+  @override
   String get tabMemorization => 'Memorization';
 
   @override

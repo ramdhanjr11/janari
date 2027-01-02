@@ -50,7 +50,7 @@ testing/                    fake dan contoh model
 
 Android memakai Material 3 dan iOS memakai Cupertino. Keduanya berbagi satu cubit atau bloc, jadi sebuah aturan cukup ditulis dan diuji sekali.
 
-- `<fitur>_screen.dart` membuat cubit atau bloc dengan `BlocProvider` dan memilih tampilan sesuai platform. Hanya di sini sebuah fitur boleh memeriksa platform.
+- `<fitur>_screen.dart` membuat cubit atau bloc dengan `BlocProvider` dan memilih tampilan sesuai platform. Layar itu memakai `AdaptiveView`, satu-satunya tempat yang memeriksa platform.
 - Tampilan per platform hanya berisi tata letak. Jika keduanya perlu perhitungan yang sama, tempatnya di cubit atau bloc.
 - Jangan memaksakan satu tata letak untuk dua platform. Masing-masing mengikuti bagiannya di [aturan desain](design-guidelines.md).
 
@@ -67,6 +67,7 @@ Android memakai Material 3 dan iOS memakai Cupertino. Keduanya berbagi satu cubi
 | Terjemahan | `flutter_localizations`, `intl` | Disarankan Flutter; jalankan `flutter gen-l10n` setelah mengubah `lib/l10n/*.arb` |
 | Lint | `flutter_lints` | Disarankan panduan Flutter |
 | Widget Material 3 dan Cupertino | `material_ui`, `cupertino_ui` | Dipilih untuk proyek ini |
+| Ikon iOS | `cupertino_icons` | Dari tim Flutter |
 | Menu dan kontrol asli iOS 26 | `adaptive_platform_ui` | Usulan, uji dulu di iPhone asli |
 | Database lokal | `drift`, `sqlite3` | Dipilih: query bertipe, stream untuk data bersama, dan migrasi yang teruji |
 | Enkripsi database | SQLite3 Multiple Ciphers, lewat build hook `sqlite3` | Dipilih: `sqlcipher_flutter_libs` sudah tidak dikembangkan, dan pilihan ini tidak butuh plugin tambahan |
