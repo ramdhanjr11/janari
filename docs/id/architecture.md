@@ -63,6 +63,7 @@ Android memakai Material 3 dan iOS memakai Cupertino. Keduanya berbagi satu cubi
 | Tes dan lint untuk bloc | `bloc_test`, `bloc_lint` | Dipilih untuk proyek ini, hanya untuk pengembangan |
 | Navigasi | `go_router` | Disarankan panduan Flutter |
 | Model immutable | `freezed` | Disarankan panduan Flutter |
+| Log | `logging` | Dari tim Dart; tingkatnya mengikuti `LOG_LEVEL` |
 | Lint | `flutter_lints` | Disarankan panduan Flutter |
 | Widget Material 3 dan Cupertino | `material_ui`, `cupertino_ui` | Dipilih untuk proyek ini; `cupertino_ui` ditambahkan bersama layar iOS pertama |
 | Menu dan kontrol asli iOS 26 | `adaptive_platform_ui` | Usulan, uji dulu di iPhone asli |

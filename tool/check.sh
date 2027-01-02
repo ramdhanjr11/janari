@@ -29,11 +29,11 @@ fi
 need flutter "Install FVM from https://fvm.app, then run: fvm use"
 need bloc "Run: fvm dart pub global activate bloc_tools"
 echo "== Format"
-dart format --output=none --set-exit-if-changed lib test
+dart format --output=none --set-exit-if-changed lib test testing
 echo "== Analyze"
 flutter analyze --fatal-infos
 echo "== Bloc lint"
-bloc lint lib test
+bloc lint lib test testing
 echo "== Test"
 flutter test --dart-define-from-file=config/sit.example.json
 echo "All checks passed"
