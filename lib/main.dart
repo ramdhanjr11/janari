@@ -6,6 +6,8 @@ import 'package:janari/config/dependencies.dart';
 import 'package:janari/data/services/database/database_opener.dart';
 import 'package:janari/l10n/l10n.dart';
 import 'package:janari/routing/router.dart';
+import 'package:janari/ui/core/themes/app_theme.dart';
+import 'package:janari/ui/core/themes/prayer_theme.dart';
 import 'package:janari/ui/startup/widgets/startup_failure_app.dart';
 import 'package:janari/utils/app_bloc_observer.dart';
 import 'package:janari/utils/result.dart';
@@ -66,6 +68,10 @@ class _JanariAppState extends State<JanariApp> {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       title: 'Janari',
+      // TODO(#12): follow the prayer times instead of the phone.
+      theme: buildTheme(PrayerTheme.dzuhur),
+      darkTheme: buildTheme(PrayerTheme.isya),
+      themeAnimationDuration: themeFade(context),
       routerConfig: _router,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,

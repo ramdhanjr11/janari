@@ -66,7 +66,7 @@ Android uses Material 3 and iOS uses Cupertino. Both views share one cubit or bl
 | Logging | `logging` | By the Dart team; levels follow `LOG_LEVEL` |
 | Translations | `flutter_localizations`, `intl` | Recommended by Flutter; run `flutter gen-l10n` after editing `lib/l10n/*.arb` |
 | Lints | `flutter_lints` | Recommended by the Flutter guide |
-| Material 3 and Cupertino widgets | `material_ui`, `cupertino_ui` | Chosen for this project; `cupertino_ui` is added with the first iOS screen |
+| Material 3 and Cupertino widgets | `material_ui`, `cupertino_ui` | Chosen for this project |
 | Native iOS 26 bars and controls | `adaptive_platform_ui` | Proposed, test on a real iPhone first |
 | Local database | `drift`, `sqlite3` | Chosen: typed queries, streams for shared data, and tested migrations |
 | Database encryption | SQLite3 Multiple Ciphers, through the `sqlite3` build hook | Chosen: `sqlcipher_flutter_libs` has reached its end of life, and this option needs no extra plugin |
