@@ -45,17 +45,15 @@ Flavor diatur sesuai [panduan resmi Flutter](https://docs.flutter.dev/deployment
 
 ```dart
 class AppConfig {
-  const AppConfig({required this.environment});
+  const AppConfig({required this.environment, required this.logLevel});
 
-  factory AppConfig.fromEnvironment() {
-    const name = String.fromEnvironment('APP_ENV');
-    if (name != appFlavor) {
-      throw StateError('APP_ENV "$name" does not match flavor "$appFlavor"');
-    }
-    return AppConfig(environment: AppEnvironment.values.byName(name));
-  }
+  factory AppConfig.fromEnvironment() => AppConfig.parse(
+    environment: const String.fromEnvironment('APP_ENV'),
+    logLevel: const String.fromEnvironment('LOG_LEVEL'),
+    flavor: appFlavor,
+  );
 
-  final AppEnvironment environment;
+  // AppConfig.parse checks the values and throws a StateError with the fix.
 }
 ```
 

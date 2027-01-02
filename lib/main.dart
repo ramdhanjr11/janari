@@ -1,6 +1,10 @@
+import 'package:janari/config/app_config.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  // Stops a misconfigured build before anything is shown.
+  // TODO(#3): provide the config through dependency injection.
+  AppConfig.fromEnvironment();
   runApp(const JanariApp());
 }
 
