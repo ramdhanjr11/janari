@@ -33,9 +33,11 @@ Isi nilainya. Kedua berkas ini diabaikan Git; yang di-commit hanya `*.example.js
 
 ```sh
 fvm flutter run --flavor sit --dart-define-from-file=config/sit.json
-fvm flutter build apk --release --flavor sit --dart-define-from-file=config/sit.json
-fvm flutter build appbundle --release --flavor production --dart-define-from-file=config/production.json --obfuscate --split-debug-info=symbols/android
+sh tool/build.sh sit
+sh tool/build.sh production appbundle
 ```
+
+`tool/build.sh` selalu mengobfuskasi rilis, menaruh simbolnya di `symbols/` yang diabaikan Git, dan memeriksa izin pada hasil build. Simpan simbolnya secara privat.
 
 Flavor diatur sesuai [panduan resmi Flutter](https://docs.flutter.dev/deployment/flavors).
 
