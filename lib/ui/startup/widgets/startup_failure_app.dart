@@ -1,4 +1,6 @@
 import 'package:janari/l10n/l10n.dart';
+import 'package:janari/ui/core/themes/app_theme.dart';
+import 'package:janari/ui/core/themes/prayer_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Replaces the app when the saved records cannot be opened.
@@ -19,6 +21,8 @@ class StartupFailureApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
+      theme: buildTheme(PrayerTheme.dzuhur),
+      darkTheme: buildTheme(PrayerTheme.isya),
       supportedLocales: AppLocalizations.supportedLocales,
       home: _StartupFailureScreen(
         canStartOver: canStartOver,
@@ -50,7 +54,11 @@ class _StartupFailureScreen extends StatelessWidget {
             child: Column(
               spacing: 16,
               children: [
-                Text(context.l10n.startupFailureTitle),
+                Text(
+                  context.l10n.startupFailureTitle,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleLargeEmphasized,
+                ),
                 Text(
                   canStartOver
                       ? context.l10n.startupFailureUnreadable
