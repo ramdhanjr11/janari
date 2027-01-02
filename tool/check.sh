@@ -4,6 +4,10 @@
 set -eu
 cd "$(dirname "$0")/.."
 
+# Prefer the Flutter version pinned in .fvmrc, which `fvm use` links here.
+PATH="$PWD/.fvm/flutter_sdk/bin:$PATH:$HOME/.pub-cache/bin"
+export PATH
+
 need() {
   command -v "$1" >/dev/null 2>&1 || {
     echo "Missing: $1. $2" >&2
@@ -22,8 +26,8 @@ if [ ! -f pubspec.yaml ]; then
   exit 0
 fi
 
-need flutter "See https://docs.flutter.dev/get-started"
-need bloc "Run: dart pub global activate bloc_tools"
+need flutter "Install FVM from https://fvm.app, then run: fvm use"
+need bloc "Run: fvm dart pub global activate bloc_tools"
 echo "== Format"
 dart format --output=none --set-exit-if-changed lib test
 echo "== Analyze"

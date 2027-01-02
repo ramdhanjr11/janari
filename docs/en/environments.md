@@ -7,7 +7,7 @@ Janari has two environments. Both are built from the same code; only the flavor 
 | Purpose | Testing by the team and invited testers | Public release |
 | Branch | `development` | `main` |
 | Flavor | `sit` | `production` |
-| App ID | `<app id>.sit` | `<app id>` |
+| App ID | `id.co.janari.sit` | `id.co.janari` |
 | App name | Janari SIT | Janari |
 | Configuration | `config/sit.json` | `config/production.json` |
 | Distribution | Firebase App Distribution | Play Store, later App Store |
@@ -32,9 +32,9 @@ Fill in the values. Git ignores both files; only the `*.example.json` files are 
 ## Run and build
 
 ```sh
-flutter run --flavor sit --dart-define-from-file=config/sit.json
-flutter build apk --release --flavor sit --dart-define-from-file=config/sit.json
-flutter build appbundle --release --flavor production --dart-define-from-file=config/production.json --obfuscate --split-debug-info=symbols/android
+fvm flutter run --flavor sit --dart-define-from-file=config/sit.json
+fvm flutter build apk --release --flavor sit --dart-define-from-file=config/sit.json
+fvm flutter build appbundle --release --flavor production --dart-define-from-file=config/production.json --obfuscate --split-debug-info=symbols/android
 ```
 
 Flavors are set up as described in the official [Flutter guide](https://docs.flutter.dev/deployment/flavors).

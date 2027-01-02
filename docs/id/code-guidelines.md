@@ -110,4 +110,4 @@ git config core.hooksPath .githooks   # sekali untuk setiap clone
 sh tool/check.sh                      # bisa dijalankan kapan saja
 ```
 
-Skrip ini memeriksa dokumentasi, panjang berkas, format, analisis statis, dan tes. Skrip membutuhkan [Node.js](https://nodejs.org), Flutter, dan alat bloc (`dart pub global activate bloc_tools`). Jangan melewatinya dengan `--no-verify`.
+Skrip ini memeriksa dokumentasi, panjang berkas, format, analisis statis, dan tes. Skrip membutuhkan [Node.js](https://nodejs.org), versi Flutter yang dikunci di `.fvmrc` (jalankan `fvm use` sekali dengan [FVM](https://fvm.app)), dan alat bloc (`fvm dart pub global activate bloc_tools`). Jangan melewatinya dengan `--no-verify`.

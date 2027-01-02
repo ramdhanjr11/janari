@@ -34,7 +34,7 @@
 
 ## Get started
 
-You need Git, [Node.js](https://nodejs.org), and [Flutter](https://docs.flutter.dev/get-started).
+You need Git, [Node.js](https://nodejs.org), and [FVM](https://fvm.app), which installs the Flutter version pinned in `.fvmrc` when you run `fvm use`.
 
 ```sh
 git clone https://github.com/ramdhanjr11/janari.git
