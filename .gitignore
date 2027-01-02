@@ -33,3 +33,6 @@ symbols/
 .DS_Store
 Thumbs.db
 .claude/
+
+# Flutter SDK link made by FVM; .fvmrc is committed
+.fvm/

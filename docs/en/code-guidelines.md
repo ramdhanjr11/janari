@@ -110,4 +110,4 @@ git config core.hooksPath .githooks   # once per clone
 sh tool/check.sh                      # run it yourself at any time
 ```
 
-The script checks the documentation, file length, formatting, static analysis, and tests. It needs [Node.js](https://nodejs.org), Flutter, and the bloc tools (`dart pub global activate bloc_tools`). Do not skip it with `--no-verify`.
+The script checks the documentation, file length, formatting, static analysis, and tests. It needs [Node.js](https://nodejs.org), the Flutter version pinned in `.fvmrc` (run `fvm use` once with [FVM](https://fvm.app)), and the bloc tools (`fvm dart pub global activate bloc_tools`). Do not skip it with `--no-verify`.

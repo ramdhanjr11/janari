@@ -7,7 +7,7 @@ Janari punya dua environment. Keduanya dibuat dari kode yang sama; yang berbeda 
 | Tujuan | Pengujian oleh tim dan penguji undangan | Rilis untuk umum |
 | Branch | `development` | `main` |
 | Flavor | `sit` | `production` |
-| App ID | `<app id>.sit` | `<app id>` |
+| App ID | `id.co.janari.sit` | `id.co.janari` |
 | Nama aplikasi | Janari SIT | Janari |
 | Konfigurasi | `config/sit.json` | `config/production.json` |
 | Distribusi | Firebase App Distribution | Play Store, lalu App Store |
@@ -32,9 +32,9 @@ Isi nilainya. Kedua berkas ini diabaikan Git; yang di-commit hanya `*.example.js
 ## Menjalankan dan membuat build
 
 ```sh
-flutter run --flavor sit --dart-define-from-file=config/sit.json
-flutter build apk --release --flavor sit --dart-define-from-file=config/sit.json
-flutter build appbundle --release --flavor production --dart-define-from-file=config/production.json --obfuscate --split-debug-info=symbols/android
+fvm flutter run --flavor sit --dart-define-from-file=config/sit.json
+fvm flutter build apk --release --flavor sit --dart-define-from-file=config/sit.json
+fvm flutter build appbundle --release --flavor production --dart-define-from-file=config/production.json --obfuscate --split-debug-info=symbols/android
 ```
 
 Flavor diatur sesuai [panduan resmi Flutter](https://docs.flutter.dev/deployment/flavors).

@@ -64,7 +64,7 @@ Android memakai Material 3 dan iOS memakai Cupertino. Keduanya berbagi satu cubi
 | Navigasi | `go_router` | Disarankan panduan Flutter |
 | Model immutable | `freezed` | Disarankan panduan Flutter |
 | Lint | `flutter_lints` | Disarankan panduan Flutter |
-| Widget Material 3 dan Cupertino | `material_ui`, `cupertino_ui` | Usulan, dipastikan saat membuat kerangka |
+| Widget Material 3 dan Cupertino | `material_ui`, `cupertino_ui` | Dipilih untuk proyek ini; `cupertino_ui` ditambahkan bersama layar iOS pertama |
 | Menu dan kontrol asli iOS 26 | `adaptive_platform_ui` | Usulan, uji dulu di iPhone asli |
 | Database lokal | `drift` | Usulan, dipastikan di issue penyimpanan |
 
